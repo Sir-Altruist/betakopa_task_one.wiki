@@ -46,4 +46,15 @@ The steps are as follows:
 For this scenario, we used Amazon Linux AMI with the default configurations. Docker was installed by passing in the user data upon launching the instance. In addition to **ssh connection**, we also allow **http** and **https**. We also expose port 5000 (Custom TCP) to allow connections from anywhere in the security group. This allows us to access our container port.
 
 
+* **Accessing the application** <br />
+You can access the application through the following routes: <br />
+1. **Base route:** <br />
+http://54.162.234.240. This returns **"Hello, world"**
+2. **Custom route:** <br />
+http://54.162.234.240/custom. This returns **"Hello, custom"** <br />
+
+**Note:** Due to the running cost of AWS EC2 Instance, the instance is currently in a **"stopped"** state to prevent incurring cost. Hence, the endpoints are inaccessible at the moment. However, we can put it up again for quick testing.
+
+
+
 
