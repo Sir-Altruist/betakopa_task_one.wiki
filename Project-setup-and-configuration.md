@@ -13,4 +13,16 @@ venv\Scripts\activate
 For Linux
 source venv/bin/activate
 ```
+3. Run the flask app
+```
+flask run or python ./app.py
+``` 
+
+* **Dockerize Application**
+The following are the steps to dockerize the flask application
+1. Pull a node-alpine image from docker
+```
+
+```
+
 
