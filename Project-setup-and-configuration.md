@@ -1,5 +1,9 @@
 ### Deploying Python Flask App with Docker, GitHub Actions, and AWS EC2 using GitHub Runner and PM2
 
+* **Introduction** <br />
+This documentation provides a step-by-step guide on deploying a Python Flask application with Docker, GitHub Actions, and AWS EC2 using GitHub Runner and PM2. The process involves setting up the Flask application, containerizing it with Docker, creating workflows for continuous integration and deployment, and finally, launching and accessing the application on an AWS EC2 instance.
+
+
 * **Setup Flask Application**
 1. Create virtual environment
 ```
@@ -25,12 +29,11 @@ The steps for containerizing the application is contained in the **Dockerfile**.
 
 
 * **Docker Workflow** <br />
-This workflow builds the docker image and then pushes it to docker repository e.g dockerhub. It triggers upon **pushing** to the **main** branch or on **pull request** to the **main** branch. <br />
-The steps are as follows:
+This GitHub Actions workflow builds the Docker image and pushes it to a Docker repository (e.g., DockerHub). It triggers on **pushes** to the **main branch** or **pull requests** to the **main branch**. Steps include: <br /> 
 1. Checkout to the repository
-2. Login to docker repository passing in the account **username** and **password**
-3. Build the docker image passing in the pm2 secret key, public key and machine name
-4. Push the image to docker
+2. Login to Docker repository (username and password)
+3. Build the Docker image (passing PM2 secret key, public key, and machine name)
+4. Push the image to Docker repository
 
 
 * **Deployment Workflow** <br />
@@ -43,7 +46,7 @@ The steps are as follows:
 
 
 * **Spin up an EC2 Instance** <br />
-For this scenario, we used Amazon Linux AMI with the default configurations. Docker was installed by passing in the user data upon launching the instance. In addition to **ssh connection**, we also allow **http** and **https**. We also expose port 5000 (Custom TCP) to allow connections from anywhere in the security group. This allows us to access our container port.
+For this scenario, an Amazon Linux AMI with default configurations is used. Docker is installed via user data upon instance launch. SSH connection, HTTP, and HTTPS are allowed. Port 5000 (Custom TCP) is exposed to allow connections from anywhere in the security group.
 
 
 * **Accessing the application** <br />
@@ -53,7 +56,12 @@ http://54.162.234.240. This returns **"Hello, world"**
 2. **Custom route:** <br />
 http://54.162.234.240/custom. This returns **"Hello, custom"** <br />
 
-**Note:** Due to the running cost of AWS EC2 Instance, the instance is currently in a **"stopped"** state to prevent incurring cost. Hence, the endpoints are inaccessible at the moment. However, we can put it up again for quick testing.
+**Note:** The instance might be in a "stopped" state to prevent costs. Endpoints are inaccessible in this state, but the instance can be started for quick testing.
+
+* **Troubleshooting** <br />
+If the application is not accessible, ensure the EC2 instance is running and the Docker container is up.
+Check logs for any errors during the Docker build, push, or deployment phases.
+Verify the correctness of environment variables and credentials passed during Docker and deployment workflows.
 
 
 
